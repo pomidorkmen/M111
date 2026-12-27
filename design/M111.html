@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M111</title>
+<style>html,body{margin:0;padding:0;background:#fff}body:has(.inverted){background:#000}#m111-design{max-width:1440px;margin:0 auto}button{font-family:inherit}</style>
+</head>
+<body>
+<div id="m111-design" lang="ru" aria-label="M111">
+  <div class="m-window" aria-label="Рабочее окно M111">
+    <header class="m-head">
+      <strong class="m-brand">M111</strong>
+      <div class="m-menubar">
+        <button data-menu="session" aria-expanded="false">Сеанс</button>
+        <button data-menu="view" aria-expanded="false">Вид</button>
+        <button data-menu="devices" aria-expanded="false">Оборудование</button>
+        <button data-menu="modules" aria-expanded="false">Модули</button>
+      </div>
+      <button class="m-place" data-menu="place" aria-expanded="false"><span data-out="place">Санкт-Петербург · Балкон</span><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="m-pop" hidden></div>
+    </header>
+    <nav class="m-tools" aria-label="Разделы программы">
+      <div class="m-tabs">
+        <button data-page="sky" aria-pressed="true">Небо</button>
+        <button data-page="cam">Съёмка</button>
+        <button data-page="measure">Измерения</button>
+        <button data-page="log">Журнал</button>
+      </div>
+      <span class="m-date"><span data-out="date"></span></span>
+      <button class="m-icon" data-action="dark" aria-label="Инверсия интерфейса" title="Инверсия интерфейса"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg></button>
+      <button class="m-icon" data-action="panel" aria-label="Панель свойств" title="Панель свойств"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg></button>
+    </nav>
+    <div class="m-body">
+      <div class="m-main">
+        <div class="m-stage">
+          <canvas class="m-scene" role="img" aria-label="Вид на южную часть неба над крышами Санкт-Петербурга"></canvas>
+          <div class="m-layers" data-show="sky">
+            <button data-action="grid" aria-label="Координатная сетка" title="Координатная сетка"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></button>
+            <button data-action="lines" aria-label="Линии созвездий" title="Линии созвездий"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></svg></button>
+            <button data-action="houses" aria-label="Местный горизонт" title="Местный горизонт"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg></button>
+          </div>
+          <div class="m-photo-info" data-show="cam measure"><span data-out="file"></span><span data-out="exif"></span></div>
+          <div class="m-log" data-show="log">
+            <div class="m-line"><h2>Новая запись</h2><span data-out="logtime"></span></div>
+            <div class="m-formrow">
+              <label>Объект<select data-input="target"></select></label>
+              <label>Способ<select data-input="method"><option>Визуально</option><option>Съёмка</option><option>Измерения</option></select></label>
+            </div>
+            <label class="m-write">Заметки<textarea data-input="note" maxlength="400"></textarea></label>
+            <div class="m-line"><span data-out="logstatus" role="status"></span><button class="m-prime" data-action="save">Добавить</button></div>
+          </div>
+        </div>
+        <div class="m-scrub" data-show="sky">
+          <button class="m-icon" data-action="earlier" aria-label="На 15 минут раньше" title="На 15 минут раньше"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <output class="m-clock" data-out="time"></output>
+          <button class="m-icon" data-action="later" aria-label="На 15 минут позже" title="На 15 минут позже"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          <div class="m-track">
+            <input data-input="time" aria-label="Время по Москве" type="range" min="0" max="480" step="5" value="210">
+            <div class="m-hours" aria-hidden="true"><span>20</span><span>21</span><span>22</span><span>23</span><span>00</span><span>01</span><span>02</span><span>03</span><span>04</span></div>
+          </div>
+          <span class="m-zone">МСК</span>
+        </div>
+        <div class="m-sub" data-show="cam measure">
+          <span data-out="framestatus" role="status"></span>
+          <button data-action="aim" data-show="cam">Перекрестие</button>
+          <button data-action="restore" data-show="measure">Сбросить</button>
+        </div>
+        <div class="m-sub" data-show="log"><span data-out="logplace"></span><span>Ньютон 150/750</span></div>
+      </div>
+      <aside class="m-inspector" aria-label="Свойства">
+        <div class="m-object">
+          <div class="m-line">
+            <h2 data-out="id"></h2>
+            <div class="m-step"><button data-action="prev" aria-label="Предыдущий объект"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button data-action="next" aria-label="Следующий объект"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+          </div>
+          <span data-out="name"></span>
+        </div>
+        <div class="m-block" data-show="sky log">
+          <dl><dt>Прямое восх.</dt><dd data-out="ra"></dd><dt>Склонение</dt><dd data-out="dec"></dd><dt>Высота</dt><dd data-out="alt"></dd><dt>Азимут</dt><dd data-out="az"></dd></dl>
+        </div>
+        <div class="m-block m-grow" data-show="sky log">
+          <div class="m-eye"><b data-out="status"></b></div>
+          <dl><dt data-out="over"></dt><dd data-out="diff"></dd><dt>Кульминация</dt><dd data-out="transit"></dd><dt data-out="until"></dt><dd data-out="change"></dd></dl>
+        </div>
+        <div class="m-block m-grow" data-show="cam">
+          <h3>Серия кадров</h3>
+          <label>Выдержка<select data-input="exp"><option>1 с</option><option>5 с</option><option>15 с</option><option selected>30 с</option><option>60 с</option></select></label>
+          <label>Усиление<select data-input="gain"><option>0</option><option selected>100</option><option>150</option><option>200</option></select></label>
+          <label>Кадров<select data-input="count"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
+          <dl><dt>Всего</dt><dd data-out="total"></dd><dt>Формат</dt><dd>FITS · 16 бит</dd></dl>
+        </div>
+        <div class="m-block m-grow" data-show="measure">
+          <h3>Угловое расстояние</h3>
+          <dl><dt>Точка A</dt><dd data-out="p1"></dd><dt>Точка B</dt><dd data-out="p2"></dd><dt>Масштаб</dt><dd>1,50″/пикс.</dd><dt>Отрезок</dt><dd data-out="pix"></dd></dl>
+          <strong class="m-result" data-out="angle" aria-live="polite"></strong>
+          <div class="m-step m-choose"><button data-action="a">Точка A</button><button data-action="b">Точка B</button></div>
+        </div>
+        <div class="m-cta">
+          <button class="m-prime" data-show="sky" data-action="toCam">К съёмке</button>
+          <button class="m-prime" data-show="cam" data-action="start" data-out="capture"></button>
+          <button class="m-prime" data-show="measure" data-action="toLog">В журнал</button>
+          <button data-show="log" data-action="sky">На карту</button>
+          <button class="m-icon" data-show="sky cam" data-action="toLog" aria-label="Запись в журнал" title="Запись в журнал"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg></button>
+        </div>
+      </aside>
+    </div>
+    <div class="m-lower">
+      <div data-show="sky" class="m-plan">
+        <div class="m-trow m-theader"><b>План на ночь</b><span>Высота</span><span class="m-az">Азимут</span><span class="m-vis">Сейчас</span><div class="m-span" title="Время видимости, МСК"><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span></div></div>
+        <div class="m-objects"></div>
+      </div>
+      <div data-show="cam measure" class="m-film">
+        <div class="m-line"><b>Кадры</b><span data-out="filmcount"></span></div>
+        <div class="m-reel"></div>
+      </div>
+      <div data-show="log" class="m-entries">
+        <div class="m-line"><b>Записи</b><span data-out="entries"></span></div>
+        <div class="m-notes"></div>
+      </div>
+    </div>
+    <footer class="m-foot">
+      <span>Симулятор</span><span>−6 °C · Облачность 12 %</span><span class="m-tail" data-out="info"></span><span data-out="utc"></span>
+    </footer>
+  </div>
+</div>
+<style>
+#m111-design{container-type:inline-size;display:block;width:100%;isolation:isolate;text-align:left}
+#m111-design .m-window{--ink:#000;--paper:#fff;--f:16px;--pad:16px;--row:32px;background:var(--paper);color:var(--ink);font:var(--f)/1.16 "Times New Roman","Liberation Serif",Times,serif;font-variant-numeric:tabular-nums;border:1px solid var(--ink);color-scheme:light}
+#m111-design .m-window.inverted{--ink:#fff;--paper:#000;color-scheme:dark}
+#m111-design *{box-sizing:border-box;min-width:0}
+#m111-design [hidden]{display:none!important}
+#m111-design :is(h2,h3,b,strong,dl,dd){margin:0;color:inherit;font-family:inherit;line-height:inherit;letter-spacing:normal}
+#m111-design :is(strong,b,h3){font-weight:700}
+#m111-design h3{font-size:1.04em}
+#m111-design h2{font-size:1.65em;font-weight:700;line-height:1.08}
+#m111-design :is(button,select,textarea,input){color:inherit;background:var(--paper);border:0;border-radius:0;font:inherit;line-height:1.12;box-shadow:none;padding:0;margin:0}
+#m111-design button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:28px;white-space:nowrap;cursor:pointer}
+#m111-design :is(button,select,textarea,input):focus-visible{outline:2px dashed currentColor;outline-offset:-4px}
+#m111-design button:disabled{cursor:default;text-decoration:line-through}
+#m111-design button:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
+#m111-design :is(svg,i[data-lucide]){display:inline-block;width:17px;height:17px;flex:none;stroke-width:1.65;vertical-align:middle}
+#m111-design i[data-lucide]{font:normal 17px/17px "Segoe UI Symbol","Times New Roman",serif;text-align:center}
+#m111-design i[data-lucide]:before{content:attr(data-fallback)}
+#m111-design i[data-lucide^=chevron]:before{font:normal 21px/14px "Times New Roman",serif}
+#m111-design :is(.m-prime,button[aria-pressed=true],button[aria-expanded=true],button.m-icon:hover,.m-step button:hover){color:var(--paper);background:var(--ink)}
+#m111-design :is(.m-head,.m-menubar,.m-tabs,.m-tools,.m-line,.m-date,.m-scrub,.m-cta,.m-sub,.m-foot,.m-foot>span,.m-eye,.m-photo-info,.m-pop button){display:flex;align-items:center}
+#m111-design .m-line{justify-content:space-between;gap:8px}
+#m111-design .m-head{position:relative;z-index:4;border-bottom:1px solid;min-height:38px;padding:0 12px;gap:12px}
+#m111-design .m-brand{font-size:1.48em;line-height:1;letter-spacing:-.7px;padding-right:14px;border-right:1px solid}
+#m111-design .m-menubar button{padding:0 10px}
+#m111-design .m-place{margin-left:auto;padding:0 6px}
+#m111-design .m-place svg:last-child{width:13px}
+#m111-design .m-pop{position:absolute;background:var(--paper);border:1px solid;z-index:5;min-width:min(225px,96%);max-width:98%;padding:4px;box-shadow:3px 3px 0 var(--ink)}
+#m111-design .m-pop button{width:100%;justify-content:flex-start;padding:5px 12px;white-space:normal;text-align:left;padding-left:28px;position:relative}
+#m111-design .m-pop button[aria-checked=true]:before{content:'✓';position:absolute;left:8px}
+#m111-design .m-pop button:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+#m111-design .m-pop p{margin:4px 10px 6px;max-width:230px;line-height:1.25}
+#m111-design .m-tools{min-height:39px;border-bottom:1px solid;gap:2px;padding-right:7px}
+#m111-design .m-tabs{align-self:stretch}
+#m111-design .m-tabs button{align-self:stretch;border-right:1px solid var(--ink);padding:0 16px}
+#m111-design .m-date{margin-left:auto;padding:0 11px;gap:8px;white-space:nowrap}
+#m111-design .m-icon{width:31px;height:30px}
+#m111-design .m-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(218px,25cqw,254px);border-bottom:1px solid}
+#m111-design .m-window.left .m-body{grid-template-columns:clamp(218px,25cqw,254px) minmax(0,1fr)}
+#m111-design .m-window.left .m-inspector{order:-1;border-left:none;border-right:1px solid}
+#m111-design .m-window.wide .m-body{grid-template-columns:minmax(0,1fr)}
+#m111-design .m-window.wide .m-inspector{display:none}
+#m111-design .m-main{display:flex;flex-direction:column}
+#m111-design .m-stage{position:relative;min-height:clamp(290px,32cqw,360px);flex:1;background:#000;color:#fff;overflow:hidden}
+#m111-design .m-scene{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#m111-design .m-layers{position:absolute;display:flex;top:10px;right:10px;gap:4px}
+#m111-design .m-layers button{width:27px;height:27px;min-height:27px;background:#000;color:#fff;border:1px solid #fff}
+#m111-design .m-layers button:hover,#m111-design .m-layers button[aria-pressed=true]{color:#000;background:#fff}
+#m111-design .m-layers svg{width:15px;height:15px}
+#m111-design .m-scrub,#m111-design .m-sub{min-height:52px;padding:3px 10px;border-top:1px solid;gap:3px}
+#m111-design .m-clock{font-weight:bold;font-size:1.2em;min-width:51px;text-align:center}
+#m111-design .m-track{flex:1;margin:0 12px;position:relative;color:var(--ink)}
+#m111-design input[type=range]{display:block;width:100%;appearance:none;height:20px;cursor:ew-resize}
+#m111-design input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--ink)}
+#m111-design input[type=range]::-webkit-slider-thumb{appearance:none;width:9px;height:15px;border:1px solid var(--ink);background:var(--ink);border-radius:0;margin-top:-7px}
+#m111-design input[type=range]::-moz-range-track{height:1px;background:var(--ink)}
+#m111-design input[type=range]::-moz-range-thumb{width:8px;height:15px;border:0;border-radius:0;background:var(--ink)}
+#m111-design :is(.m-span,.m-hours){display:flex;align-items:center;justify-content:space-between;font-size:.88em}
+#m111-design .m-hours{margin:-1px -2px 0}
+#m111-design .m-zone{font-size:.87em;margin-right:4px}
+#m111-design .m-inspector{border-left:1px solid;display:flex;flex-direction:column;padding:0 var(--pad)}
+#m111-design :is(.m-object,.m-block){padding:12px 0}
+#m111-design .m-object>span{display:block;margin-top:3px;font-size:1.04em}
+#m111-design .m-step{display:flex}
+#m111-design .m-step button{border:1px solid var(--ink);width:27px;min-height:26px}
+#m111-design .m-step button+button{border-left:0}
+#m111-design .m-block{border-top:1px solid}
+#m111-design dl{display:grid;grid-template-columns:auto 1fr;gap:6px 5px}
+#m111-design dt{white-space:nowrap}
+#m111-design dd{text-align:right;white-space:nowrap}
+#m111-design .m-grow{flex:1}
+#m111-design .m-eye{margin-bottom:7px;gap:7px}
+#m111-design .m-cta{padding-bottom:13px;gap:6px}
+#m111-design :is(.m-cta button,.m-log button,.m-sub button){min-height:33px;padding:5px 10px;border:1px solid var(--ink)}
+#m111-design .m-cta button:first-child,#m111-design .m-cta button:not(.m-icon){flex:1}
+#m111-design .m-cta button.m-icon{width:34px;padding:0}
+#m111-design .m-trow{width:100%;display:grid;grid-template-columns:minmax(245px,1.3fr) 80px 84px minmax(95px,.55fr) minmax(180px,1.6fr);align-items:center;gap:12px;text-align:left;min-height:var(--row);padding:0 var(--pad)}
+#m111-design .m-theader{border-bottom:1px solid;min-height:34px}
+#m111-design .m-objects button{border-bottom:1px dotted var(--ink)}
+#m111-design .m-objects button:last-child{border-bottom:0}
+#m111-design .m-objects button[aria-pressed=true]{border-color:var(--paper)}
+#m111-design .m-trow>span:first-child{display:flex;align-items:baseline;gap:4px;white-space:normal}
+#m111-design .m-trow>span:first-child b{flex:0 0 49px}
+#m111-design .m-strip{height:100%;min-height:26px;position:relative;margin:0 17px;display:block}
+#m111-design .m-strip i{position:absolute;top:calc(50% - 2px);height:4px;background:currentColor}
+#m111-design .m-strip em{position:absolute;top:0;bottom:0;border-left:1px dotted}
+#m111-design .m-strip strong{position:absolute;top:0;bottom:0;width:1px;background:currentColor}
+#m111-design .m-strip strong:before{content:"";position:absolute;top:0;left:-3px;border:4px solid transparent;border-top:5px solid}
+#m111-design .m-foot{min-height:31px;gap:0;flex-wrap:wrap;border-top:1px solid;font-size:.9em;padding:3px 0}
+#m111-design .m-foot>span{padding:0 13px;gap:6px}
+#m111-design .m-foot>span+span{border-left:1px solid}
+#m111-design .m-foot>span:last-child{margin-left:auto}
+#m111-design .m-foot svg{width:15px;height:15px}
+#m111-design .m-photo-info{position:absolute;top:10px;left:12px;right:12px;justify-content:space-between;font-size:.91em;pointer-events:none}
+#m111-design .m-sub{justify-content:space-between;padding:6px 13px;gap:10px}
+#m111-design .m-block label{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:9px 0}
+#m111-design select,#m111-design textarea{border:1px solid;padding:4px 6px}
+#m111-design .m-block select{width:48%}
+#m111-design .m-block h3+dl{margin-top:12px}
+#m111-design .m-result{display:block;font-size:1.45em;margin:12px 0}
+#m111-design .m-choose button{flex:1}
+#m111-design :is(.m-film,.m-entries)>.m-line{min-height:34px;border-bottom:1px solid;padding:5px var(--pad)}
+#m111-design .m-reel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:10px var(--pad)}
+#m111-design .m-reel button{flex-direction:column;padding:4px;border:1px solid;font-size:.9em;gap:4px}
+#m111-design .m-reel canvas{width:100%;height:74px}
+#m111-design .m-log{position:absolute;inset:0;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;gap:13px;padding:var(--pad)}
+#m111-design .m-log h2{font-size:1.4em}
+#m111-design .m-formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#m111-design .m-log label{display:flex;flex-direction:column;gap:5px}
+#m111-design .m-write,#m111-design textarea{flex:1}
+#m111-design textarea{resize:none;line-height:1.3;min-height:60px}
+#m111-design .m-entry{display:grid;grid-template-columns:65px 56px 120px 1fr;gap:5px;border-bottom:1px dotted;padding:9px var(--pad);overflow-wrap:anywhere}
+#m111-design .m-entry:last-child{border:0}
+#m111-design .m-notes{min-height:120px}
+#m111-design .m-window.compact{--pad:11px;--row:28px}
+#m111-design .compact :is(.m-object,.m-block){padding:9px 0}
+#m111-design .compact .m-stage{min-height:285px}
+@container (max-width:870px){
+  #m111-design .m-window{--pad:12px;--f:15px}
+  #m111-design .m-trow{grid-template-columns:minmax(230px,1.2fr) 60px 66px 99px 1.25fr;gap:7px}
+  #m111-design .m-tabs button{padding:0 11px}
+  #m111-design .m-head{gap:4px;padding:0 9px}
+  #m111-design .m-menubar button{padding:0 7px}
+  #m111-design .m-brand{padding-right:10px}
+}
+@container (max-width:735px){
+  #m111-design .m-az,#m111-design .m-tail,#m111-design .m-date :is(svg,i){display:none}
+  #m111-design .m-trow{grid-template-columns:minmax(221px,1.2fr) 60px 95px minmax(125px,1fr)}
+  #m111-design .m-tabs button{padding:0 8px;gap:5px}
+  #m111-design .m-head{flex-wrap:wrap}
+  #m111-design .m-date{padding:0 5px}
+}
+@container (max-width:669px){
+  #m111-design .m-window .m-body,#m111-design .m-window.left .m-body{grid-template-columns:minmax(0,1fr)}
+  #m111-design .m-window .m-inspector,#m111-design .m-window.left .m-inspector{order:0;flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px;border:0;border-top:1px solid;padding:10px 12px}
+  #m111-design .m-object{min-width:160px;flex:1}
+  #m111-design .m-block{flex:1.15;min-width:160px;border:0}
+  #m111-design .m-object,#m111-design .m-block,#m111-design .m-cta{padding:0}
+  #m111-design .m-cta{width:100%}
+  #m111-design .m-step button{width:25px}
+  #m111-design .m-date{padding:0 6px}
+  #m111-design .m-place{font-size:.94em}
+  #m111-design .m-tools{flex-wrap:wrap;row-gap:0;padding:0}
+  #m111-design .m-tabs{min-height:37px}
+  #m111-design .m-stage{min-height:300px}
+}
+@container (max-width:600px){
+  #m111-design .m-head{padding:4px 8px;gap:4px}
+  #m111-design .m-menubar{order:3;flex:1 1 100%;justify-content:space-between}
+  #m111-design .m-menubar button{padding:0 4px}
+  #m111-design .m-tabs{width:100%;border-bottom:1px solid}
+  #m111-design .m-tabs button{flex:auto;padding:0 5px}
+  #m111-design .m-tabs button:last-child{border:0}
+  #m111-design .m-date{margin:0 auto 0 5px}
+  #m111-design .m-vis,#m111-design .m-zone{display:none}
+  #m111-design .m-trow{grid-template-columns:1.2fr 54px 1fr}
+  #m111-design .m-span span:nth-child(even){display:none}
+  #m111-design .m-reel{gap:4px;padding:8px}
+  #m111-design .m-reel button{padding:2px}
+  #m111-design .m-reel canvas{height:55px}
+  #m111-design .m-foot>span{padding:2px 8px}
+  #m111-design .m-entry{grid-template-columns:56px 64px 1fr}
+  #m111-design .m-entry span:last-child{grid-column:1/-1}
+  #m111-design .m-block.m-grow{min-width:100%}
+  #m111-design .m-window .m-inspector{gap:10px}
+  #m111-design .m-scrub{padding:3px 5px;gap:0}
+  #m111-design .m-film .m-line{font-size:.94em}
+  #m111-design .m-track{margin-right:8px}
+}
+@container (max-width:455px){
+  #m111-design .m-window{--pad:9px;--f:14px}
+  #m111-design .m-tabs :is(svg,i),#m111-design .m-hours span:nth-child(even),#m111-design .m-trow>span:first-child>span{display:none}
+  #m111-design .m-trow{grid-template-columns:94px 52px 1fr}
+  #m111-design .m-object,#m111-design .m-block{min-width:135px}
+  #m111-design .m-inspector dl{font-size:.92em;gap:4px}
+  #m111-design .m-inspector .m-block:not(.m-grow){min-width:100%}
+  #m111-design .m-foot>span:nth-child(2){display:none}
+  #m111-design .m-formrow{grid-template-columns:1fr}
+  #m111-design .m-window[data-mode=log] .m-stage{min-height:390px}
+  #m111-design .m-head .m-menubar button{padding:0 2px}
+  #m111-design .m-inspector .m-object{min-width:100%}
+  #m111-design .m-reel button{font-size:.87em}
+  #m111-design .m-stage{min-height:255px}
+}
+@media(pointer:coarse){
+  #m111-design .m-window :is(button,select){min-height:44px}
+  #m111-design .m-icon,#m111-design .m-step button,#m111-design .m-layers button{min-width:44px}
+  #m111-design .m-window :is(input,textarea,select){font-size:16px}
+  #m111-design .m-window[data-mode=log] .m-stage{min-height:425px}
+}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('m111-design');
+const $=q=>root.querySelector(q), all=q=>[...root.querySelectorAll(q)];
+const win=$('.m-window'),stage=$('.m-stage'),canvas=$('.m-scene'),ctx=canvas.getContext('2d');
+const out=(k,t)=>{$('[data-out='+k+']').textContent=t};
+const input=k=>$('[data-input='+k+']');
+const pad=n=>String(n).padStart(2,'0');
+const time=(m,utc=false)=>{const a=m+(utc?1020:1200);return pad(Math.floor(a/60)%24)+':'+pad(a%60)};
+const deg=v=>(v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',')+'°';
+const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
+const d=Math.PI/180, sin=Math.sin,cos=Math.cos,pi=Math.PI,abs=Math.abs;
+function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+const obj=[
+  ['M 42','Туманность Ориона',5.588,-5.39,'05ʰ 35ᵐ 17ˢ','−05° 23′'],
+  ['M 45','Плеяды',3.79,24.12,'03ʰ 47ᵐ 24ˢ','+24° 07′'],
+  ['M 1','Крабовидная туманность',5.575,22.01,'05ʰ 34ᵐ 30ˢ','+22° 01′'],
+  ['α CMa','Сириус',6.7525,-16.716,'06ʰ 45ᵐ 09ˢ','−16° 43′']
+];
+const names={sky:'Небо',cam:'Съёмка',measure:'Измерения',log:'Журнал'};
+let settings={face:'Times New Roman',layout:'right',compact:false,dark:false,grid:true,lines:true,houses:true};
+let state={page:'sky',target:0,mins:210,country:false,aim:true,disabled:[]};
+let points=[[.356,.455],[.63,.365]],active=0,frames=[],selected=4,timer=0,sequence=0,taken=0,measureText='',lastNote='',message='';
+const newNote=(m,k,how,text)=>({m,k,how,text});
+let notes=[newNote(50,1,'Визуально','В поле зрения поместилось всё скопление. Хорошо видны шесть ярких звёзд.'),newNote(175,0,'Съёмка','Проверил фокус по звёздам Трапеции. Для ядра нужна короткая выдержка.')];
+const azAlt=(ra,dec,m=state.mins)=>{
+  const lat=59.94*d, H=(1.433+m/60*1.00274-ra)*15*d,delta=dec*d;
+  const alt=Math.asin(sin(lat)*sin(delta)+cos(lat)*cos(delta)*cos(H))/d;
+  const az=(Math.atan2(sin(H),cos(H)*sin(lat)-Math.tan(delta)*cos(lat))/d+180)%360;
+  return [az,alt]
+};
+const locate=(k,m=state.mins)=>azAlt(obj[k][2],obj[k][3],m);
+const buildings=[
+ [0,69,11],[69,89,13],[89,97,16],[97,103,12],[103,116,18],[116,123,17],[123,128,20],[128,142,14],[142,148,19],[148,154,16],[154,164,9],[164,172,7],[172,179,8],[179,191,6],[191,198,9],[198,211,12],[211,217,15],[217,229,13],[229,243,21],[243,256,17],[256,271,20],[271,288,12],[288,360,18]
+];
+const hill=a=>4+sin(a*.14)*1.5+cos(a*.51)*.65+sin(a*1.6)*.35;
+function roof(a){
+ if(!settings.houses)return 0;
+ if(state.country)return hill(a);
+ let y=(buildings.find(b=>a>=b[0]&&a<b[1])||buildings[0])[2];
+ const t=abs(a-208);
+ if(t<5.4)y=Math.max(y,15+Math.sqrt(1-(t/5.4)**2)*6);
+ if(t<.75)y=23;
+ if(t<.14)y=25;
+ if(abs(a-135)<1.9)y=18+(1.9-abs(a-135))*4.3;
+ return y
+}
+function vis(k,m){let [a,h]=locate(k,m);return h-roof(a)>0}
+let spans=[];
+function windows(){
+ spans=obj.map((o,k)=>{
+   let start=null,x=[];
+   for(let m=0;m<=480;m++){
+     let ok=vis(k,m);
+     if(ok&&start==null)start=m;
+     if(start!=null&&(!ok||m===480)){x.push([start,m]);start=null}
+   }return x;
+ });
+}
+const stars=[
+ [5.92,7.41,.4,'Бетельгейзе'],[5.42,6.35,1.63,'Беллатрикс'],[5.53,-.30,2.2],[5.60,-1.2,1.69],[5.68,-1.94,1.8],[5.796,-9.67,2.07],[5.242,-8.2,.15,'Ригель'],[5.58,9.93,3.55],[5.59,-4.84,3.8],[5.59,-5.91,2.8],[4.83,6.96,3.2],[4.88,2.4,3.7],[4.94,13.07,4],[6.04,9.65,4.1],[6.2,14.2,4.5],[6.13,14.77,4.4],
+ [4.598,16.51,.85,'Альдебаран'],[4.48,15.87,3.4],[4.33,15.63,3.65],[4.38,17.54,3.8],[4.48,19.18,3.54],[5.438,28.61,1.65],[5.63,21.14,3],[3.82,24.06,2.9],[3.79,24.11,3.1],[3.75,24.37,3.6],[3.77,23.95,4],[3.82,24.4,4],[3.74,24.18,3.7],
+ [6.7525,-16.716,-1.46,'Сириус'],[6.38,-17.95,1.97],[6.98,-28.97,1.5],[7.14,-26.4,1.8],[7.4,-29.3,2.45],[7.65,5.22,.37,'Процион'],[7.45,8.29,2.9],[6.63,16.4,1.93],[6.38,22.51,2.9],[6.25,22.5,3.2],[6.73,25.13,3.1],[7.07,20.57,3.79],[7.34,21.98,3.54],[7.74,28.03,1.14,'Поллукс'],[7.58,31.89,1.6,'Кастор'],[7.19,30.23,4],[6.73,13,3.3],[6.02,54.28,1.9],[5.28,46,.08,'Капелла'],[5.99,44.94,1.9],[5.99,37.21,2.6],[4.95,33.17,2.7],[4.59,30.2,3.7],
+ [2.12,23.46,2,'Хамаль'],[1.91,20.8,2.65],[1.89,19.3,3.9],[5.13,-5,2.8],[4.76,-3.25,4],[4.6,-3.35,3.7],[3.97,-13.5,2.9],[3.04,4.09,2.55],[2.72,3.2,3.4],[2.47,8.45,4],[2.75,10,4],[3.45,9.7,3.7],[8.65,3.3,4.3],[8.78,6.4,3.8],[8.92,5.9,3.4],[8.96,11.86,4.3],[9.46,-8.65,2.0]
+];
+const sticks=[[7,0,4,3,2,1,7],[4,5,6,2],[3,8,9],[1,10,11],[10,12],[0,13,14,15],[16,17,18,19,20,21],[16,22],[29,30,31,32,33],[32,29],[34,35],[36,40,41,42,43,44,39,37,38],[36,45],[21,49,48,47,50,21],[52,53,54],[55,56,57,58],[59,60,61,62,63,59],[64,65,66,67],[66,68]];
+const skyRng=rng(317);
+const field=Array.from({length:3900},()=>[skyRng()*24,Math.asin(skyRng()*2-1)/d,3.8+skyRng()**.34*3.2]);
+let hit=[],W=0,H=0;
+function size(){
+ W=stage.clientWidth;H=stage.clientHeight;
+ if(!W||!H)return false;
+ let px=clamp(window.devicePixelRatio||1,1,2.5);
+ if(canvas.width!==Math.round(W*px)||canvas.height!==Math.round(H*px)){canvas.width=Math.round(W*px);canvas.height=Math.round(H*px)}
+ ctx.setTransform(px,0,0,px,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.strokeStyle=ctx.fillStyle='#fff';ctx.lineWidth=1;ctx.setLineDash([]);return true
+}
+function line(x,y,x1,y1,w=1){
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x1,y1);ctx.lineWidth=w;ctx.stroke()
+}
+function dot(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,2*pi);ctx.fill()}
+function circle(x,y,r,w=1){ctx.beginPath();ctx.arc(x,y,r,0,2*pi);ctx.lineWidth=w;ctx.stroke()}
+function star(x,y,r){
+ if(r<.52){ctx.fillRect(x,y,r*1.65,r*1.65);return}
+ dot(x,y,r);
+ if(r>1.38){let l=r*3.25;line(x-l,y,x+l,y,.66);line(x,y-l,x,y+l,.66)}
+}
+function cross(x,y,r){
+ circle(x,y,r,1.15);
+ for(let sign of [-1,1]){line(x+sign*(r-3),y,x+sign*(r+7),y);line(x,y+sign*(r-3),x,y+sign*(r+7))}
+}
+function textAt(t,x,y,size=13,align='left',type=''){
+ ctx.font=type+' '+size+'px "Times New Roman","Liberation Serif",serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,x,y)
+}
+function drawCity(X,Y,lo,hi){
+ const base=Y(0);
+ ctx.save();ctx.fillStyle='#000';ctx.strokeStyle='#fff';
+ if(state.country){
+   let r=rng(34);ctx.beginPath();ctx.moveTo(-2,base+3);
+   for(let x=-2;x<W+2;x++)ctx.lineTo(x,Y(hill(lo+(hi-lo)*x/W))+r()*2-1);
+   ctx.lineTo(W+2,base+3);ctx.fill();ctx.lineWidth=1;ctx.stroke();ctx.restore();return
+ }
+ buildings.forEach(([a,b,h],i)=>{
+   if(b<lo-2||a>hi+2)return;
+   let x=Math.floor(X(a)),w=Math.ceil(X(b))-x,y=Y(h),r=rng(i+45);
+   ctx.fillStyle='#000';ctx.fillRect(x,y,w,base-y+3);
+   line(x,y,x+w,y,.95);line(x,y,x,base,.75);line(x+w,y,x+w,base,.75);
+   line(x,y+3,x+w,y+3,.6);
+   if(i%3===0){line(x+1,y,x+w*.16,y-4,.8);line(x+w*.16,y-4,x+w*.78,y-4,.8);line(x+w*.78,y-4,x+w-1,y,.8)}
+   ctx.fillStyle='#fff';
+   let step=clamp(w/Math.round(w/8),6,10),floor=9,lit=i%4===0?.34:.24;
+   for(let t=y+7;t<base-4;t+=floor){
+     for(let u=x+4;u<x+w-4;u+=step){
+       if(r()<lit){ctx.fillRect(u,t,1.35,3.9);ctx.fillRect(u+2,t,1.2,3.9)}
+       else if(r()<.48){line(u,t,u+2.7,t,.52);line(u,t,u,t+3,.5)}
+     }
+   }
+   for(let u=x+4;u<x+w-6;u+=r()*23+12){
+     let tall=3+r()*6;
+     ctx.fillStyle='#000';ctx.fillRect(u,y-tall,4,tall);ctx.strokeStyle='#fff';
+     line(u,y,u,y-tall,.8);line(u,y-tall,u+4,y-tall,.9);line(u+4,y-tall,u+4,y,.7);
+   }
+   if(i%3!==1){
+     const mx=x+w*.54;line(mx,y,mx,y-16,.8);line(mx-4,y-13,mx+4,y-13,.7);line(mx-2,y-10,mx+2,y-10,.6);
+   }
+ });
+ function spire(a,top,bottom){
+   let x=X(a),y=Y(top),b=Y(bottom),w=Math.max(4,X(a+1.9)-x);
+   ctx.fillStyle='#000';ctx.beginPath();ctx.moveTo(x-w,b);ctx.lineTo(x-w,b-9);ctx.lineTo(x-w*.53,b-14);ctx.lineTo(x-w*.47,b-21);ctx.lineTo(x,y+6);ctx.lineTo(x+w*.47,b-21);ctx.lineTo(x+w*.53,b-14);ctx.lineTo(x+w,b-9);ctx.lineTo(x+w,b);ctx.fill();ctx.lineWidth=1;ctx.stroke();
+   line(x,y,x,y+9);line(x-2,y+3,x+2,y+3);line(x-w,b-8,x+w,b-8);line(x-w*.6,b-14,x+w*.6,b-14);circle(x,b-4,2,.75);
+ }
+ spire(135,26.5,13.5);
+ let x=X(208),y=Y(15),rw=X(213.4)-x,rh=y-Y(21);
+ ctx.fillStyle='#000';ctx.fillRect(x-rw,y-.5,rw*2,Y(11)-y+1);
+ ctx.beginPath();ctx.ellipse(x,y,rw,rh,0,pi,2*pi);ctx.fill();ctx.lineWidth=1;ctx.stroke();
+ for(let k of [.31,.72]){ctx.beginPath();ctx.ellipse(x,y,rw*k,rh,0,pi,2*pi);ctx.lineWidth=.65;ctx.stroke()}
+ line(x-rw-2,y,x+rw+2,y);line(x-rw-2,y+3,x+rw+2,y+3);
+ for(let u=x-rw;u<x+rw+1;u+=4.5)line(u,y+4,u,Y(11),.85);
+ ctx.fillStyle='#000';ctx.fillRect(x-3,Y(23),6,Y(21)-Y(23));ctx.strokeRect(x-3,Y(23),6,Y(21)-Y(23));line(x,Y(23),x,Y(25.2));line(x-2.5,Y(24.4),x+2.5,Y(24.4));
+ ctx.restore()
+}
+function drawSky(){
+ if(!size())return;
+ let [az,alt]=locate(state.target),span=clamp(W/(H-25)*58,77,161),center=169;
+ if(abs(az-center)>span*.38)center=az-Math.sign(az-center)*span*.38;
+ const lo=center-span/2,hi=lo+span,base=H-24,top=63;
+ const X=a=>W*(a-lo)/span,Y=h=>base-h*(base-5)/top;
+ const pos=(ra,dec)=>{let [a,h]=azAlt(ra,dec);return [X(a),Y(h)]};
+ const pointsSky=stars.map(s=>pos(...s)),occupied=[];
+ function label(t,x,y,fs,align='left',font=''){
+   ctx.font=font+' '+fs+'px "Times New Roman","Liberation Serif",serif';
+   const w=ctx.measureText(t).width,l=x-(align==='left'?0:align==='right'?w:w/2);
+   if(l<6||l+w>W-5||y<10||y>base-5||l+w>W-107&&y<45)return false;
+   if(settings.houses&&font==='italic'){
+     for(let u=l;u<=l+w;u+=4)if(y+fs/2>Y(roof(lo+span*u/W))-7)return false
+   }
+   if(occupied.some(q=>q[0]<l+w+4&&q[1]>l-4&&Math.abs(q[2]-y)<16))return false;
+   occupied.push([l,l+w,y]);ctx.fillStyle='#000';ctx.fillRect(l-1,y-fs*.5,w+2,fs);ctx.fillStyle='#fff';
+   textAt(t,x,y,fs,align,font);return true
+ }
+ ctx.save();ctx.beginPath();ctx.rect(0,0,W,base);ctx.clip();
+ if(settings.grid){
+   ctx.setLineDash([1,5]);
+   for(let h of [15,30,45,60])line(0,Y(h),W,Y(h),.65);
+   for(let a=0;a<360;a+=15)line(X(a),0,X(a),base,.65);
+   ctx.setLineDash([])
+ }
+ for(let [r,c,m] of field){let [x,y]=pos(r,c);if(x>0&&x<W&&y>0&&y<base)star(x,y,.32+(7-m)*.22)}
+ if(settings.lines){
+   ctx.setLineDash([4,3]);
+   for(let s of sticks)for(let k=1;k<s.length;k++){
+     let p=pointsSky[s[k-1]],q=pointsSky[s[k]];if(abs(p[0]-q[0])<W*.48)line(...p,...q,.7)
+   }
+   ctx.setLineDash([])
+ }
+ stars.forEach((s,i)=>star(...pointsSky[i],Math.max(.63,2.32-s[2]*.41)));
+ let cloud=rng(534);
+ for(let j=0;j<68;j++){
+   let [x,y]=pos(3.79+(cloud()-.5)*.24,24.12+(cloud()-.5)*2.65);star(x,y,.25+cloud()*.42)
+ }
+ hit=obj.map((o,i)=>{
+   let [a,h]=locate(i);let x=X(a),y=Y(h);
+   if(i!==3)circle(x,y,i===1?6:3,.9);
+   return [x,y]
+ });
+ const [tx,ty]=hit[state.target],sz=W<500?13:15;
+ const addTag=(n,x,y,r,s=sz)=>{
+   if(!label(n,x+r,y-4,s,'left','bold'))label(n,x-r,y-4,s,'right','bold')
+ };
+ if(alt>=0&&vis(state.target)){cross(tx,ty,12);addTag(obj[state.target][0],tx,ty,21,sz+1)}
+ hit.forEach(([x,y],i)=>{if(i!==state.target&&i!==3&&vis(i))addTag(obj[i][0],x,y,10,sz-1)});
+ stars.forEach((s,i)=>{
+   if(!s[3]||(i===29&&state.target===3)||azAlt(s[0],s[1])[1]<=roof(azAlt(s[0],s[1])[0]))return;
+   let [x,y]=pointsSky[i],sign=[1,6,16,42].includes(i)?1:-1;
+   if(W<520&&![0,6,16,29,34].includes(i))return;
+   if(!label(s[3],x+sign*9,y-7,sz-1,sign>0?'left':'right','italic'))label(s[3],x-sign*9,y-11,sz-1,sign>0?'right':'left','italic')
+ });
+ if(settings.lines&&W>415){
+   for(let [t,r,c] of [['О Р И О Н',5.54,14.2],['Т Е Л Е Ц',4.53,27],['Б Л И З Н Е Ц Ы',7.23,15.2],['Э Р И Д А Н',3.97,-2.5]]){
+     let [x,y]=pos(r,c);label(t,x,y,12,'center')
+   }
+ }
+ if(settings.houses)drawCity(X,Y,lo,hi);
+ if(!vis(state.target)){
+   const y=clamp(ty,20,base-17);
+   ctx.fillStyle='#000';dot(tx,y,14);ctx.fillStyle='#fff';ctx.setLineDash([3,3]);cross(tx,y,11);ctx.setLineDash([]);
+   addTag(obj[state.target][0],tx,y,20)
+ }
+ if(settings.grid)for(let h of [15,30,45,60])label(h+'°',6,Y(h),12);
+ ctx.restore();
+ line(0,base,W,base,.95);
+ for(let a=Math.ceil(lo);a<=hi;a++){
+   let x=X(a);line(x,base,x,base+(a%15===0?6:a%5===0?4:2),a%5===0?1:.6);
+   if(a%15===0&&x>19&&x<W-19){
+     let dir={90:'В',135:'ЮВ',180:'Ю',225:'ЮЗ',270:'З'}[a];
+     textAt(dir||a+'°',x,base+15,dir?14:12,'center',dir?'bold':'')
+   }
+ }
+ canvas.setAttribute('aria-label',obj[state.target][1]+' в '+time(state.mins)+' МСК. Высота '+deg(alt)+', азимут '+deg(az)+'.')
+}
+function blankFrames(){
+ frames=Array.from({length:5},(_,i)=>({number:i+1,exp:[1,5,15,30,30][i],gain:100}));
+ selected=4;sequence=5;taken=0;message='';
+}
+blankFrames();
+function renderFrame(g,w,h,frame,small=false){
+ const k=state.target,C=w/2,V=h/2,L=Math.min(w,h*1.76),rand=rng(5165+k),delta=rng(frame.number*1231);
+ const level=clamp(Math.pow(frame.exp/30,.42)*(.55+frame.gain*.0045),.12,1.56);
+ g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle=g.strokeStyle='#fff';
+ function sun(x,y,r){
+   g.beginPath();g.arc(x,y,r,0,2*pi);g.fill();
+   if(r>1.3){g.lineWidth=.6;g.beginPath();g.moveTo(x-r*3.2,y);g.lineTo(x+r*3.2,y);g.moveTo(x,y-r*3.2);g.lineTo(x,y+r*3.2);g.stroke()}
+ }
+ const norm=()=>Math.sqrt(-2*Math.log(1-rand()))*cos(2*pi*rand());
+ function cloud(x,y,s){
+   if(rand()>level)return;
+   let xx=C+x*L,yy=V+y*L;
+   if(xx<0||xx>w||yy<0||yy>h)return;
+   g.fillRect(xx+delta()*.6,yy+delta()*.6,s,s)
+ }
+ const mult=small?.12:1;
+ for(let i=0;i<1200*mult;i++){
+   let x=rand()*w,y=rand()*h;
+   const r=(.23+rand()**8*1.05)*Math.sqrt(level);
+   sun(x,y,small?r*.56:r)
+ }
+ if(k===0){
+   for(let i=0;i<43000*mult;i++){
+     let u=rand(),s=rand()<.44?-1:1;
+     let a=s*(.23+u*1.75),r=(.015+.009*Math.sin(a*7)+.12*u*u)*(1+.26*norm());
+     let x=sin(a)*r*(s>0?1.67:1.04),y=cos(a)*r-.025*u+.16*u*u;
+     let j=(.012+.023*u)*norm();
+     if(i%4===0){x+=.046*norm();y+=.035*norm()-.01}
+     if(i%5===0){x=u*.32-.16;y=-.04-.099*abs(u-.42)+j}
+     if(i%7===0){x=u*.36-.18;y=.15-.8*x*x+.034*norm()}
+     y+=j+.012*sin(56*x)+.004*sin(147*x)+.006*sin(x*115+y*53);
+     if(y<-.031&&y>-.13&&abs(x+.02)<(-y-.031)*.53&&rand()>.09)continue;
+     cloud(x+.22*y,y-.24*x,(small?.29:.56)+rand()*(small?.4:.52))
+   }
+   for(let i=0;i<2000*mult;i++)cloud(-.058+.016*norm(),-.118+.021*norm(),small?.58:.86);
+   for(let [x,y] of [[.004,0],[-.008,-.009],[.002,-.018],[.012,-.01]])sun(C+x*L,V+y*L,small?1:1.85)
+ }else if(k===2){
+   for(let i=0;i<23000*mult;i++){
+     let a=rand()*pi*2,r=rand()**.65*(1+.11*sin(12*a)+.06*norm());
+     let x=r*cos(a)*.14,y=r*sin(a)*.088;
+     cloud(x*.84+y*.54,y*.84-x*.54,small?.38:.81)
+   }
+ }else if(k===1){
+   for(let [x,y] of [[-.16,.07],[-.093,-.035],[-.023,.092],[.074,.042],[.083,-.076],[.19,-.032],[.225,-.065]]){
+     for(let i=0;i<5200*mult;i++){
+       let t=norm()*.043;cloud(x+t*.6+norm()*.013,y+t,small?.36:.71)
+     }
+     sun(C+x*L,V+y*L,small?1.4:3.3)
+   }
+ }else{
+   for(let i=0;i<38000*mult;i++){
+     let a=rand()*pi*2,r=rand()**4*.22;cloud(r*cos(a),r*sin(a),small?.45:.9)
+   }
+   sun(C,V,small?3:9);g.lineWidth=1;g.beginPath();g.moveTo(C-.19*L,V);g.lineTo(C+.19*L,V);g.moveTo(C,V-.186*L);g.lineTo(C,V+.186*L);g.stroke()
+ }
+ for(let [x,y] of [[.356,.455],[.63,.365],[.627,.67],[.42,.253],[.24,.762],[.81,.235]])sun(w*x,h*y,small?1.1:2.1);
+}
+function imageBounds(){
+ const factor=Math.max(W/1920,H/1080);
+ return {w:factor*1920,h:factor*1080,x:(W-factor*1920)/2,y:(H-factor*1080)/2}
+}
+function drawPhoto(){
+ if(!size())return;
+ hit=[];let f=frames[selected],img=imageBounds();
+ ctx.save();ctx.translate(img.x,img.y);renderFrame(ctx,img.w,img.h,f);ctx.restore();
+ ctx.fillStyle=ctx.strokeStyle='#fff';
+ if(state.page==='cam'&&state.aim){
+   ctx.setLineDash([6,6]);line(W/2,36,W/2,H-19,.75);line(10,H/2,W-10,H/2,.75);ctx.setLineDash([]);circle(W/2,H/2,Math.min(W,H)*.26,.9)
+ }
+ if(state.page==='measure'){
+   let [[x,y],[a,b]]=points.map(p=>[p[0]*img.w+img.x,p[1]*img.h+img.y]);
+   line(x,y,a,b,1.15);
+   for(let [i,u,v] of [[0,x,y],[1,a,b]]){
+     circle(u,v,8);circle(u,v,11,.7);
+     let tx=clamp(u,15,W-15),ty=clamp(v-23,20,H-15);
+     ctx.fillStyle='#fff';ctx.fillRect(tx-9,ty-9,18,18);ctx.fillStyle='#000';textAt(i?'B':'A',tx,ty,14,'center','bold');ctx.fillStyle='#fff';
+   }
+   measurement();
+ }
+ const len=img.w*200/1920;
+ line(15,H-15,15+len,H-15);line(15,H-19,15,H-12);line(15+len,H-19,15+len,H-12);
+ textAt('5′',21+len,H-16,14);textAt('1920 × 1080',W-12,H-16,13,'right');
+ canvas.setAttribute('aria-label','Демонстрационное поле звёзд. '+obj[state.target][1]+', кадр '+f.number)
+}
+function measurement(){
+ const a=points.map(p=>[Math.round(p[0]*1920),Math.round(p[1]*1080)]);
+ const px=Math.hypot(a[1][0]-a[0][0],a[1][1]-a[0][1]);
+ const secs=Math.round(px*1.5);
+ out('p1',a[0].join(', '));out('p2',a[1].join(', '));
+ out('pix',px.toFixed(1).replace('.',',')+' пикс.');
+ measureText=Math.floor(secs/60)+'′ '+pad(secs%60)+'″';out('angle',measureText);
+ out('framestatus','Укажите точку '+(active?'B':'A'));
+ for(let k of ['a','b'])$('[data-action='+k+']').setAttribute('aria-pressed',String((k==='b')===!!active))
+}
+function draw(){
+ if(!stage.clientWidth||!stage.clientHeight)return;
+ if(state.page==='sky')drawSky();
+ if(['cam','measure'].includes(state.page))drawPhoto()
+}
+function film(){
+ let reel=$('.m-reel');reel.replaceChildren();
+ frames.forEach((f,i)=>{
+   let el=document.createElement('button'),pic=document.createElement('canvas'),cap=document.createElement('span');
+   pic.width=300;pic.height=140;pic.setAttribute('aria-hidden','true');let c=pic.getContext('2d');c.scale(2,2);
+   renderFrame(c,150,70,f,true);
+   el.dataset.frame=i;el.setAttribute('aria-pressed',String(i===selected));cap.textContent='№'+pad(f.number)+' · '+f.exp+' с';el.append(pic,cap);reel.append(el)
+ });
+ out('filmcount',sequence>5?'Последние 5 из '+sequence:sequence+' · FITS');
+}
+function showFrame(){
+ let f=frames[selected];
+ out('file',obj[state.target][0].replace(' ','')+'_'+String(f.number).padStart(4,'0')+'.fits');
+ out('exif',f.exp+' с · Усиление '+f.gain);
+ let count=+input('count').value,seconds=parseInt(input('exp').value)*count;
+ out('total',(seconds>=60?Math.floor(seconds/60)+' мин ':'')+(seconds%60?seconds%60+' с':''));
+ out('capture',timer?'Стоп · '+taken+'/'+count:count===1?'Снять кадр':'Начать серию');
+ for(let k of ['exp','gain','count'])input(k).disabled=!!timer;
+ out('framestatus',message||'Кадр №'+pad(f.number));
+ if(state.page==='measure')measurement();
+}
+function stop(){
+ if(timer){clearInterval(timer);timer=0;message='Серия остановлена · '+taken+' из '+input('count').value}
+}
+function start(){
+ if(timer){stop();showFrame();return}
+ let count=+input('count').value;
+ taken=0;message='Съёмка · Ускоренная имитация';
+ timer=setInterval(()=>{
+   frames.shift();frames.push({number:++sequence,exp:parseInt(input('exp').value),gain:+input('gain').value});
+   selected=4;taken++;
+   if(taken===count){clearInterval(timer);timer=0;message='Съёмка завершена · Кадров '+taken}
+   showFrame();film();draw()
+ },650);showFrame()
+}
+const rowBox=$('.m-objects');
+obj.forEach((o,k)=>{
+ const opt=document.createElement('option');opt.value=k;opt.textContent=o[0]+' · '+o[1];input('target').append(opt);
+ const r=document.createElement('button');r.dataset.obj=k;r.className='m-trow';
+ r.innerHTML='<span><b>'+o[0]+'</b><span>'+o[1]+'</span></span><span></span><span class="m-az"></span><span class="m-vis"></span><span class="m-strip" aria-hidden="true"></span>';
+ rowBox.append(r)
+});
+function updateTime(){
+ const k=state.target,m=state.mins,o=obj[k],[az,alt]=locate(k),extra=alt-roof(az),isUp=extra>0;
+ out('date',(m>=240?'28':'27')+' декабря 2026');out('time',time(m));out('utc',time(m,true)+' UTC');
+ out('logtime',time(m)+' МСК');input('time').value=m;input('time').setAttribute('aria-valuetext',time(m)+' МСК');
+ out('place',state.country?'Ленобласть · Поле':'Санкт-Петербург · Балкон');out('logplace',state.country?'Ленобласть · Поле':'Санкт-Петербург · Балкон');
+ out('id',o[0]);out('name',k===2?'Крабовидная туманность':o[1]);out('ra',o[4]);out('dec',o[5]);out('alt',deg(alt));out('az',deg(az));input('target').value=k;
+ out('status',isUp?'Виден':alt<0?'За горизонтом':state.country?'Закрыт лесом':'За домом');
+ out('over',settings.houses&&!state.country?(isUp?'Выше крыш':'Ниже крыш'):(isUp?'Выше контура':'Ниже контура'));
+ out('diff',deg(abs(extra)));
+ let edge=spans[k].flat().find(v=>v>m);
+ out('transit',time(Math.round((o[2]-1.433)*60/1.00274)));
+ out('until',edge!=null&&edge<480?(isUp?'Скроется':'Появится'):'До 04:00');
+ out('change',edge!=null&&edge<480?time(edge):isUp?'виден':'не виден');
+ const showScope=['cam','measure'].includes(state.page);$('.m-tail').hidden=!showScope;out('info',showScope?'Ньютон 150/750':'');
+ for(let j=0;j<obj.length;j++){
+   const r=rowBox.children[j],a=r.children,[z,h]=locate(j);
+   r.setAttribute('aria-pressed',String(k===j));a[1].textContent=deg(h);a[2].textContent=deg(z);a[3].textContent=vis(j,m)?'Виден':h<0?'За горизонтом':state.country?'За лесом':'За домом';
+   a[4].innerHTML=[0,25,50,75,100].map(v=>'<em style="left:'+v+'%"></em>').join('')+spans[j].map(([l,u])=>'<i style="left:'+l/4.8+'%;width:'+(u-l)/4.8+'%"></i>').join('')+'<strong style="left:'+m/4.8+'%"></strong>';
+ }
+}
+function log(){
+ const parent=$('.m-notes');parent.replaceChildren();
+ notes.forEach(n=>{
+   let row=document.createElement('div');row.className='m-entry';
+   [time(n.m),obj[n.k][0],n.how,n.text].forEach(t=>{let s=document.createElement('span');s.textContent=t;row.append(s)});parent.append(row)
+ });out('entries',notes.length);out('logstatus',lastNote)
+}
+function render(){
+ win.classList.toggle('inverted',!!settings.dark);win.classList.toggle('left',settings.layout==='left');
+ win.classList.toggle('wide',settings.layout==='off');win.classList.toggle('compact',!!settings.compact);
+ win.style.fontFamily='"'+settings.face+'",'+(settings.face==='Times New Roman'?'"Liberation Serif",serif':'Arial,sans-serif');
+ win.dataset.mode=state.page;
+ all('[data-show]').forEach(z=>z.hidden=!z.dataset.show.split(' ').includes(state.page));
+ all('[data-page]').forEach(b=>{b.hidden=state.disabled.includes(b.dataset.page);b.setAttribute('aria-pressed',String(b.dataset.page===state.page))});
+ for(let k of ['grid','houses','lines','aim'])$('[data-action='+k+']').setAttribute('aria-pressed',String(k==='aim'?state.aim:settings[k]));
+ $('[data-action=toCam]').hidden=state.page!=='sky'||state.disabled.includes('cam');
+ all('[data-action=toLog]').forEach(b=>{b.hidden=state.page==='log'||state.disabled.includes('log')||!b.dataset.show.split(' ').includes(state.page)});
+ windows();updateTime();
+ if(state.page==='log')log();
+ if(['cam','measure'].includes(state.page)){showFrame();film()}
+ draw()
+}
+function page(p){
+ if(p!=='cam')stop();
+ state.page=p;
+ if(settings.layout==='off'&&p!=='sky')settings.layout='right';
+ lastNote='';render();
+}
+function selectTarget(k){
+ if(state.target!==k){stop();blankFrames()}
+ state.target=k;render();
+}
+function changeTime(m){
+ state.mins=clamp(m,0,480);updateTime();draw()
+}
+const pop=$('.m-pop');let open='';
+function closePop(){
+ pop.hidden=true;open='';all('[data-menu]').forEach(b=>b.setAttribute('aria-expanded','false'))
+}
+function menu(button){
+ const key=button.dataset.menu;if(open===key){closePop();return}
+ closePop();open=key;pop.replaceChildren();button.setAttribute('aria-expanded','true');
+ function option(label,fn,checked){
+   const b=document.createElement('button');b.textContent=label;
+   if(typeof checked==='boolean'){b.setAttribute('role','menuitemcheckbox');b.setAttribute('aria-checked',String(checked))}
+   b.onclick=()=>{closePop();fn();render();};pop.append(b)
+ }
+ function info(text){let p=document.createElement('p');p.textContent=text;pop.append(p)}
+ if(key==='view'){
+   for(let [v,s] of [['right','Свойства справа'],['left','Свойства слева'],['off','Скрыть свойства']])option(s,()=>settings.layout=v,settings.layout===v);
+   option('Компактный вид',()=>settings.compact=!settings.compact,settings.compact);
+   option('Чёрный фон',()=>settings.dark=!settings.dark,settings.dark);
+   option('Шрифт без засечек',()=>settings.face=settings.face==='Times New Roman'?'Segoe UI':'Times New Roman',settings.face==='Segoe UI')
+ }else if(key==='modules'){
+   
+   for(let p of ['cam','measure','log'])option(names[p],()=>{
+     if(state.disabled.includes(p))state.disabled=state.disabled.filter(q=>q!==p);
+     else{state.disabled.push(p);if(state.page===p)page('sky')}
+   },!state.disabled.includes(p))
+ }else if(key==='place'){
+   option('Санкт-Петербург · Балкон',()=>state.country=false,!state.country);
+   option('Ленобласть · Поле',()=>state.country=true,state.country)
+ }else if(key==='session'){
+   info('Ночь 27–28 декабря 2026');
+   option('Начало ночи · 20:00',()=>{state.mins=0;page('sky')});
+   option('Полночь · 00:00',()=>{state.mins=240;page('sky')});
+   option('План наблюдений',()=>page('sky'));
+   if(!state.disabled.includes('log'))option('Открыть журнал',()=>page('log'))
+ }else{
+   info('Симулятор');info('Ньютон 150/750');info('Монтировка GoTo');info('Камера 1920 × 1080');
+   if(!state.disabled.includes('cam'))option('Параметры съёмки',()=>{settings.layout='right';page('cam')})
+ }
+ pop.hidden=false;
+ let head=$('.m-head').getBoundingClientRect(),b=button.getBoundingClientRect();
+ pop.style.left=clamp(b.left-head.left,1,head.width-pop.offsetWidth-5)+'px';pop.style.top=(b.bottom-head.top)+'px'
+}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b?.dataset.menu){menu(b);return}closePop();if(!b)return;
+ let data=b.dataset,a=data.action;
+ if(data.page){page(data.page);return}
+ if(data.obj!=null){selectTarget(+data.obj);return}
+ if(data.frame!=null){selected=+data.frame;message='';showFrame();film();draw();return}
+ if(!a)return;
+ if(a==='prev'||a==='next')return selectTarget((state.target+(a==='next'?1:3))%4);
+ if(a==='earlier'||a==='later'){changeTime(state.mins+(a==='earlier'?-15:15));return}
+ if(['dark','grid','houses','lines'].includes(a))settings[a]=!settings[a];
+ if(a==='panel')settings.layout=settings.layout==='off'?'right':'off';
+ if(a==='sky')return page('sky');
+ if(a==='toCam')return page('cam');
+ if(a==='aim')state.aim=!state.aim;
+ if(a==='start')return start();
+ if(a==='a'||a==='b'){active=+(a==='b');measurement();return}
+ if(a==='restore'){points=[[.356,.455],[.63,.365]];active=0}
+ if(a==='toLog'){
+   let f=frames[selected];
+   input('method').selectedIndex=state.page==='measure'?2:state.page==='cam'?1:0;
+   input('note').value=state.page==='measure'?'Кадр №'+pad(f.number)+'. Расстояние между A и B составляет '+measureText+'.':state.page==='cam'?'Кадр №'+pad(f.number)+', выдержка '+f.exp+' с, усиление '+f.gain+'.':'';
+   page('log');input('note').focus();return
+ }
+ if(a==='save'){
+   const txt=input('note').value.trim();
+   if(!txt){out('logstatus','Заполните заметки');input('note').focus();return}
+   notes.unshift(newNote(state.mins,state.target,input('method').value,txt));lastNote='Добавлено';input('note').value='';log();return
+ }
+ render();
+});
+document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))closePop()});
+root.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+input('time').oninput=e=>changeTime(+e.target.value);
+input('target').onchange=e=>selectTarget(+e.target.value);
+for(let k of ['exp','gain','count'])input(k).onchange=showFrame;
+canvas.onclick=e=>{
+ let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(state.page==='sky'){
+   const distances=hit.map(([a,b])=>Math.hypot(a-x,b-y));let radius=Math.min(...distances);if(radius<32)selectTarget(distances.indexOf(radius))
+ }else if(state.page==='measure'){
+   const img=imageBounds();
+   points[active]=[(clamp(x,12,W-12)-img.x)/img.w,(clamp(y,32,H-24)-img.y)/img.h];active=1-active;draw()
+ }else if(state.page==='cam'){state.aim=!state.aim;render()}
+};
+render();
+new ResizeObserver(()=>draw()).observe(stage);
+})();
+</script>
+<!-- Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</body></html>
