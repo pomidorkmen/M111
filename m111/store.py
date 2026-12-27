@@ -111,13 +111,23 @@ class Store:
             """, (key, name.strip(), details.strip()))
             return key if key is not None else cur.lastrowid
 
-    def new_session(self, name: str, night: date, site_id: int):
-        # Snapshot the zone so a later change does not shift old observations.
+    def first_session(self, name: str, night: date, site: str, zone: str):
+        ZoneInfo(zone)
         with self.db:
-            return self.db.execute("""
-                INSERT INTO sessions(name,night,site_id,zone)
-                VALUES(?,?,?,(SELECT zone FROM sites WHERE id=?))
-            """, (name.strip(), night.isoformat(), site_id, site_id)).lastrowid
+            site_id = self.db.execute("INSERT INTO sites(name,zone) VALUES(?,?)",
+                                      (site.strip(), zone)).lastrowid
+            return self._insert_session(name, night, site_id)
+
+    def new_session(self, name: str, night: date, site_id: int):
+        with self.db:
+            return self._insert_session(name, night, site_id)
+
+    def _insert_session(self, name, night, site_id):
+        # Snapshot the zone so a later change does not shift old observations.
+        return self.db.execute("""
+            INSERT INTO sessions(name,night,site_id,zone)
+            VALUES(?,?,?,(SELECT zone FROM sites WHERE id=?))
+        """, (name.strip(), night.isoformat(), site_id, site_id)).lastrowid
 
     def save_record(self, session_id, instant, target, method, kit_id, notes, key=None):
         if instant.utcoffset() is None:
